@@ -47,5 +47,16 @@ else
   MISE="$HOME/.local/bin/mise"
 fi
 
+# Clone here rather than leaving it to mise: `--dry-run` would not clone, and
+# there would be no mise.toml to plan from. Cloning changes nothing in $HOME.
+if [ ! -d "$DOTFILES_DIR/.git" ]; then
+  info "Cloning $DOTFILES_REPO into $DOTFILES_DIR"
+  git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
+fi
+
+# mise refuses a checkout whose origin differs from --from (e.g. switched to SSH
+# to push), so reuse whatever origin the checkout has.
+DOTFILES_REPO="$(git -C "$DOTFILES_DIR" remote get-url origin)"
+
 info "Bootstrapping from $DOTFILES_REPO into $DOTFILES_DIR"
 exec "$MISE" bootstrap --from "$DOTFILES_REPO" --from-dir "$DOTFILES_DIR" "$@" <"$TTY"
