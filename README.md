@@ -24,20 +24,6 @@ curl -fsSL https://raw.githubusercontent.com/dcorrea777/dotfiles/main/install.sh
 Arguments after `--` go to `mise bootstrap`. `DOTFILES_DIR` and `DOTFILES_REPO`
 override the checkout path and the clone URL.
 
-Day to day, from the checkout:
-
-```bash
-mise bootstrap status              # state of each part
-mise bootstrap --dry-run           # what would change
-mise bootstrap plan                # resource-by-resource changes
-mise bootstrap                     # apply (idempotent)
-mise bootstrap --upgrade           # apply and upgrade packages and tools
-
-mise bootstrap --only dotfiles     # a single part
-mise dot status                    # dotfiles state
-mise dot diff                      # dotfiles diff
-```
-
 ### Git identity per company
 
 Repos under `~/Code/<folder>` can commit with a different email (e.g. a work
