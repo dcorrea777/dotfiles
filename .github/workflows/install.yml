@@ -13,7 +13,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: shellcheck install.sh
 
   bootstrap:
@@ -24,7 +24,7 @@ jobs:
     steps:
       # git before checkout, so the workspace is a real clone that install.sh reuses
       - run: pacman -Syu --noconfirm --needed git
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Dry run, fed through stdin like curl | sh
@@ -37,7 +37,7 @@ jobs:
         run: |
           mise="$HOME/.local/bin/mise"
           "$mise" bootstrap status 2>&1 | tee status.log
-          ! grep -q 'unknown field' status.log
+          if grep -q 'unknown field' status.log; then exit 1; fi
           "$mise" dot status
           test "$(readlink ~/.zshrc)" = "$GITHUB_WORKSPACE/home/.zshrc"
           test -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
