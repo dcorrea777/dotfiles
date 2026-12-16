@@ -1,0 +1,43 @@
+# Checks that install.sh bootstraps a clean Arch home from this commit.
+# Only repos and dotfiles are applied: packages come from the Omarchy repos and
+# tools are slow to build, so they are left to the real machine.
+name: install
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh
+
+  bootstrap:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    env:
+      DOTFILES_DIR: ${{ github.workspace }}
+    steps:
+      # git before checkout, so the workspace is a real clone that install.sh reuses
+      - run: pacman -Syu --noconfirm --needed git
+      - uses: actions/checkout@v4
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Dry run, fed through stdin like curl | sh
+        run: sh -s -- --dry-run < install.sh
+
+      - name: Apply repos and dotfiles
+        run: sh -s -- --yes --only repos,dotfiles < install.sh
+
+      - name: Verify
+        run: |
+          mise="$HOME/.local/bin/mise"
+          "$mise" bootstrap status 2>&1 | tee status.log
+          ! grep -q 'unknown field' status.log
+          "$mise" dot status
+          test "$(readlink ~/.zshrc)" = "$GITHUB_WORKSPACE/home/.zshrc"
+          test -d ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions

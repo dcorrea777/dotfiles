@@ -23,12 +23,13 @@ elif (: </dev/tty) 2>/dev/null; then TTY=/dev/tty
 else TTY=/dev/null
 fi
 
-# git: mise clones the repo with it.
+# git: mise clones the repo with it. No sudo when already root (containers).
 if ! has git; then
+  SUDO=sudo; [ "$(id -u)" -eq 0 ] && SUDO=
   info "Installing git"
-  if has pacman; then sudo pacman -S --needed --noconfirm git <"$TTY"
-  elif has apt-get; then sudo apt-get update && sudo apt-get install -y git <"$TTY"
-  elif has dnf; then sudo dnf install -y git <"$TTY"
+  if has pacman; then $SUDO pacman -S --needed --noconfirm git <"$TTY"
+  elif has apt-get; then $SUDO apt-get update && $SUDO apt-get install -y git <"$TTY"
+  elif has dnf; then $SUDO dnf install -y git <"$TTY"
   else die "git not found; install it and run again"
   fi
 fi
