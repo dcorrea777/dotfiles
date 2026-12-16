@@ -1,0 +1,63 @@
+# See https://git-scm.com/docs/git-config
+
+[user]
+	name = Danilo Correa
+	email = danilosilva87@gmail.com
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+	l = log --pretty=oneline -n 35 --graph --abbrev-commit
+	aliases = config --get-regexp alias
+	whoami = config user.email
+	contributors = shortlog --summary --numbered
+	tags = tag -l
+	branches = branch --all
+	remotes = remote --verbose
+[color "branch"]
+	current = yellow reverse
+	local = yellow bold
+	remote = green bold
+[color "diff"]
+	meta = yellow bold
+	frag = magenta bold      # line info
+	old = red                # deletions
+	new = green              # additions
+[color "status"]
+	added = green bold
+	changed = red bold
+	untracked = cyan bold
+[init]
+	defaultBranch = master
+[pull]
+	rebase = true 			 # Rebase (instead of merge) on pull
+[push]
+	autoSetupRemote = true   # Automatically set upstream branch on push
+[diff]
+	algorithm = histogram    # Clearer diffs on moved/edited lines
+	colorMoved = plain       # Highlight moved blocks in diffs
+	mnemonicPrefix = true    # More intuitive refs in diff output
+[commit]
+	verbose = true           # Include diff comment in commit message template
+[column]
+	ui = auto 			     # Output in columns when possible
+[branch]
+	sort = -committerdate    # Sort branches by most recent commit first
+[tag]
+	sort = -version:refname  # Sort version numbers as you would expect
+[rerere]
+	enabled = true           # Record and reuse conflict resolutions
+	autoupdate = true        # Apply stored conflict resolutions automatically
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+# Company identities (email per folder under ~/Code), managed by `mise run git:work`.
+# Generated on this machine, never versioned. Missing file = ignored.
+# Kept last so it overrides [user] above.
+[include]
+	path = ~/.config/git/work.gitconfig

@@ -1,0 +1,60 @@
+# Dotfiles + setup da máquina, tudo pelo mise.
+#
+#   mise bootstrap --dry-run   # mostra o que mudaria
+#   mise bootstrap plan        # mudanças recurso por recurso
+#   mise bootstrap             # aplica (idempotente)
+#
+# As ferramentas de dev (node, python, php...) ficam em config/mise/config.toml,
+# que vira o ~/.config/mise/config.toml global via [dotfiles] abaixo.
+
+# ---------------------------------------------------------------------------
+# Pacotes do sistema
+# Só o que eu instalei além do padrão do Omarchy. Gerenciadores que não existem
+# na máquina (apt numa Arch, pacman numa Debian...) são pulados, não dão erro.
+# ---------------------------------------------------------------------------
+[bootstrap.packages]
+"pacman:zsh" = "latest"
+"pacman:neovim" = "latest"
+"pacman:openvpn" = "latest"
+"pacman:re2c" = "latest"            # dependência de build do php (mise)
+"pacman:claude-code" = "latest"
+"pacman:claude-desktop" = "latest"
+"pacman:dotnet-runtime-bin" = "latest"
+"aur:dbeaver-ce-bin" = "latest"
+
+# ---------------------------------------------------------------------------
+# Repositórios git
+# ---------------------------------------------------------------------------
+[bootstrap.repos]
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-autosuggestions" = { url = "https://github.com/zsh-users/zsh-autosuggestions.git" }
+"~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting" = { url = "https://github.com/zsh-users/zsh-syntax-highlighting.git" }
+
+# ---------------------------------------------------------------------------
+# Shell de login
+# (a ativação do mise no shell já é feita pelo Omarchy e por config/zsh/omarchy.zsh)
+# ---------------------------------------------------------------------------
+[bootstrap.user]
+login_shell = "/usr/bin/zsh"
+
+# ---------------------------------------------------------------------------
+# Dotfiles (modo padrão: symlink para o arquivo do repo)
+# "symlink-each" linka arquivo por arquivo dentro de uma pasta, sem tomar a pasta
+# inteira: o que o Omarchy cria lá dentro continua fora do repo.
+# ---------------------------------------------------------------------------
+[dotfiles]
+"~/.zshrc" = { source = "home/.zshrc" }
+"~/.zshenv" = { source = "home/.zshenv" }
+"~/.bashrc" = { source = "home/.bashrc" }
+
+"~/.config/mise/config.toml" = { source = "config/mise/config.toml" }
+"~/.config/mise/tasks" = { source = "config/mise/tasks", mode = "symlink-each" }   # tasks globais (mise run git:work)
+"~/.config/zsh" = { source = "config/zsh", mode = "symlink-each" }
+"~/.config/shell" = { source = "config/shell", mode = "symlink-each" }
+"~/.config/git" = { source = "config/git", mode = "symlink-each" }
+
+"~/.config/hypr" = { source = "config/hypr", mode = "symlink-each" }
+"~/.config/omarchy" = { source = "config/omarchy", mode = "symlink-each" }
+"~/.config/ghostty" = { source = "config/ghostty", mode = "symlink-each" }
+"~/.config/alacritty" = { source = "config/alacritty", mode = "symlink-each" }
+"~/.config/kitty" = { source = "config/kitty", mode = "symlink-each" }

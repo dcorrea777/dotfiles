@@ -1,0 +1,13 @@
+[tools]
+acli = "latest"
+aws-cli = "latest"
+bun = "latest"
+gcloud = "latest"
+gh = "latest"
+kind = "latest"
+kubectl = "latest"
+node = "latest"
+php = { version = "8.5", install_env = { PHP_EXTRA_CONFIGURE_OPTIONS = "--with-pgsql --with-sodium --with-bz2 --with-gmp --with-jpeg --with-freetype --with-webp" } }
+python = "latest"
+terraform = "latest"
+uv = "latest"

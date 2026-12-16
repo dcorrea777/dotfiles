@@ -1,1 +1,7 @@
-.vagrant
+*.bak
+*.bak.*
+*.local.toml
+mise.local.toml
+.env
+.env.*
+.DS_Store
