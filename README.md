@@ -10,12 +10,23 @@ around and borrow ideas.
 
 ## Usage
 
-```bash
-# New machine: install mise first (https://mise.jdx.dev/installing-mise.html)
-git clone git@github.com:dcorrea777/dotfiles.git ~/Code/dcorrea/dotfiles
-cd ~/Code/dcorrea/dotfiles
-mise trust
+On a new machine, one command installs git and mise if they are missing, clones
+this repo anonymously over HTTPS (no SSH key or GitHub login) into
+`~/Code/dcorrea/dotfiles` and runs `mise bootstrap` from it:
 
+```bash
+# preview first
+curl -fsSL https://raw.githubusercontent.com/dcorrea777/dotfiles/main/install.sh | sh -s -- --dry-run
+# apply
+curl -fsSL https://raw.githubusercontent.com/dcorrea777/dotfiles/main/install.sh | sh
+```
+
+Arguments after `--` go to `mise bootstrap`. `DOTFILES_DIR` and `DOTFILES_REPO`
+override the checkout path and the clone URL.
+
+Day to day, from the checkout:
+
+```bash
 mise bootstrap status              # state of each part
 mise bootstrap --dry-run           # what would change
 mise bootstrap plan                # resource-by-resource changes
